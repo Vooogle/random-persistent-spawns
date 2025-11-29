@@ -1,0 +1,24 @@
+name: RPS
+main: men.seeks.rps.RPSPlugin
+version: 1.0.0
+api-version: "1.21"
+description: Random Persistent Spawns for Paper 1.21.10
+authors: [ "Phil" ]
+
+commands:
+  spawn:
+    description: Player spawn commands (reset, share, teleport)
+    usage: "/spawn <reset|share <name>|accept <name>|tp>"
+    aliases: [ "sp" ]
+  rps:
+    description: Admin commands for RPS
+    usage: "/rps <spawn <name>|remove spawn <name>|set spawn <name>>"
+    permission: rps.admin
+
+permissions:
+  rps.admin:
+    description: Allows use of RPS admin commands
+    default: op
+  rps.spawn.shared.amount.*:
+    description: Wildcard for share limit permissions
+    default: false

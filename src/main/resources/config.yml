@@ -1,0 +1,33 @@
+config-ver: 0
+
+spawn_area:
+  type: world            # options: world, radius, radius_square
+  amount: 5000           # radius size (ignored if type=world)
+  min_y: 64              # minimum Y level allowed
+  max_y: 128             # maximum Y level allowed
+
+share:
+  enabled: true          # allow spawn sharing
+  distance_radius: 100   # radius around shared spawn for friends
+  max_share_amount: 3    # maximum number of times a player can share
+
+teleport:
+  enabled: false         # /spawn teleport command
+  delay: 5               # seconds before teleport executes
+
+messages:
+  share_command: "<green>You have shared your spawn with <name></green>"
+  share_accept_sharer: "<yellow><sharee></yellow> has accepted your spawn share."
+  share_accept_sharee: "You are now sharing spawn with <sharer>"
+  reset_command: "Your spawn has been reset."
+  teleport_start: "Teleporting to your spawn in <delay> seconds..."
+  teleport_complete: "You have arrived at your spawn!"
+  admin_spawn: "Teleported to <player>'s spawn."
+  admin_remove: "Removed <player>'s spawn."
+  admin_set: "Set <player>'s spawn to your location."
+  error_no_spawn: "<red>No spawn is set for <player>.</red>"
+  error_no_bed: "<red>No bed found, using your persistent spawn.</red>"
+  error_share_disabled: "<red>Sharing is disabled.</red>"
+  error_share_limit: "<red>You have reached your share limit.</red>"
+  error_invalid_player: "<red>Player not found.</red>"
+  error_not_safe: "<red>Spawn was unsafe; it has been rerolled.</red>"
