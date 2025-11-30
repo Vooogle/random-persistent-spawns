@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<!DOCTYPE project>
+<project name="RPS" default="Build">
+    <!-- Package JAR -->
+    <target name="Build">
+        <jar jarfile="C:\Users\portablephil\AppData\Roaming\Fork\servers\gilded events\plugins\${ant.project.name}.jar"
+             basedir="./target/classes/"
+             includes="**/*">
+
+            <!-- Adventure MiniMessage -->
+            <zipgroupfileset
+                    dir="C:\Users\portablephil\.m2\repository\net\kyori\adventure-text-minimessage\4.25.0\"
+                    includes="**/*.jar"/>
+        </jar>
+    </target>
+</project>

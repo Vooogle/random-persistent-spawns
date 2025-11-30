@@ -1,24 +1,49 @@
+# src/main/resources/plugin.yml
 name: RPS
 main: men.seeks.rps.RPSPlugin
 version: 1.0.0
-api-version: "1.21"
-description: Random Persistent Spawns for Paper 1.21.10
-authors: [ "Phil" ]
-
+api-version: '1.21'
+description: Random Persistent Spawns - per-player spawn points managed via permissions
+authors: [ "phil" ]
 commands:
   spawn:
-    description: Player spawn commands (reset, share, teleport)
-    usage: "/spawn <reset|share <name>|accept <name>|tp>"
-    aliases: [ "sp" ]
+    description: Player spawn commands
+    usage: /spawn [reset|share <name>|accept <name>]
+    permission: rps.spawn.command.teleport # Default command check
   rps:
     description: Admin commands for RPS
-    usage: "/rps <spawn <name>|remove spawn <name>|set spawn <name>>"
+    usage: /rps [reload|spawn <name>|remove spawn <name>|set spawn <name>]
     permission: rps.admin
-
 permissions:
+  # Player Commands
+  rps.spawn.command.teleport: # /spawn
+    default: true
+  rps.spawn.command.reset:    # /spawn reset
+    default: true
+  rps.spawn.command.share:    # /spawn share <player>
+    default: true
+  rps.spawn.command.accept:   # /spawn accept <player>
+    default: true
+
+  # Admin Commands
   rps.admin:
-    description: Allows use of RPS admin commands
+    description: Gives access to all admin commands
     default: op
-  rps.spawn.shared.amount.*:
-    description: Wildcard for share limit permissions
-    default: false
+    children:
+      rps.admin.reload: true
+      rps.admin.spawn: true
+      rps.admin.remove: true
+      rps.admin.set: true
+
+  rps.admin.reload:
+    description: Allows reloading the plugin configuration
+    default: op
+  rps.admin.spawn:
+    description: Allows teleporting to a player's spawn
+    default: op
+  rps.admin.remove:
+    description: Allows removing a player's spawn
+    default: op
+  rps.admin.set:
+    description: Allows setting a player's spawn
+    default: op

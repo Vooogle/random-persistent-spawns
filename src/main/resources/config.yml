@@ -1,25 +1,52 @@
 config-ver: 0
+debug: true
+permissions:
+  add_perm_command: "lp user {PLAYER} permission set {PERMISSION} true"
+  remove_perm_command: "lp user {PLAYER} permission unset {PERMISSION}"
 
 spawn_area:
-  type: world            # options: world, radius, radius_square
+  type: radius          # options: world (worldborder), radius
   amount: 5000           # radius size (ignored if type=world)
   min_y: 64              # minimum Y level allowed
-  max_y: 128             # maximum Y level allowed
+  max_y: 80            # maximum Y level allowed
+
+biomes:
+  whitelist: []          # list of allowed biomes (empty = all allowed)
+  blacklist:
+    # --- Standard Ocean Biomes ---
+    - "minecraft:ocean"
+    - "minecraft:deep_ocean"
+
+    # --- Cold and Frozen Ocean Biomes ---
+    - "minecraft:cold_ocean"
+    - "minecraft:deep_cold_ocean"
+    - "minecraft:frozen_ocean"
+    - "minecraft:deep_frozen_ocean"
+
+    # --- Warm Ocean Biomes ---
+    - "minecraft:lukewarm_ocean"
+    - "minecraft:deep_lukewarm_ocean"
+    - "minecraft:warm_ocean"
+    - "minecraft:deep_warm_ocean"
 
 share:
   enabled: true          # allow spawn sharing
   distance_radius: 100   # radius around shared spawn for friends
   max_share_amount: 3    # maximum number of times a player can share
 
+kill_on_spawn_change: true
+
 teleport:
   enabled: false         # /spawn teleport command
-  delay: 5               # seconds before teleport executes
+  delay: 5        # seconds before teleport executes
 
 messages:
-  share_command: "<green>You have shared your spawn with <name></green>"
-  share_accept_sharer: "<yellow><sharee></yellow> has accepted your spawn share."
-  share_accept_sharee: "You are now sharing spawn with <sharer>"
-  reset_command: "Your spawn has been reset."
+  share_invited: "You have invited <yellow><sharee></yellow> to share your spawn."
+  share_invite: "<yellow><sharer></yellow> has invited you to share their spawn. <accept_button>"
+  accept_button: "<click:run_command:/spawn accept <sharer>><hover:show_text:'<green>Click to accept</green>'><green>[Accept]</green></click>"
+  share_accepted: "<yellow><sharee></yellow> has accepted your spawn share."
+  share_accept: "You are now sharing spawn with <yellow><sharer></yellow>"
+  reset_command: "<yellow>Your spawn has been reset.</yellow>"
   teleport_start: "Teleporting to your spawn in <delay> seconds..."
   teleport_complete: "You have arrived at your spawn!"
   admin_spawn: "Teleported to <player>'s spawn."
