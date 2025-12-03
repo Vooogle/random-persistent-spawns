@@ -56,6 +56,20 @@ class SpawnManager(
     }
 
     /**
+     * Helper function to schedule the execution of setSpawn(player, location) after a delay.
+     * Used to implement the Kill -> 1 Tick Delay -> Set Spawn sequence.
+     */
+    private fun setSpawnLater(player: Player, location: Location, delay: Long) {
+        Bukkit.getScheduler().runTaskLater(plugin, Runnable {
+            if (player.isOnline) {
+                setSpawn(player, location) // Executes the original setSpawn
+            } else {
+                debug.logDebug("Player ${player.name} logged off during the kill/setSpawn delay.")
+            }
+        }, delay)
+    }
+
+    /**
      * Resets a player's spawn location using an ASYNCHRONOUS CHUNK REQUEST.
      * @param retries The current number of times we've attempted this reset.
      * @param isFirstJoin If true, sends the 'welcome_new_player' message and skips the kill.
@@ -73,6 +87,10 @@ class SpawnManager(
         }
 
         val world = player.world
+
+        // --- Send 'spawn_look' message (synchronous) ---
+        messages.send(player, "spawn_look")
+        // --------------------------------------------------
 
         // --- 1. ASYNC: Calculate non-blocking coordinates ---
         CompletableFuture.runAsync {
@@ -135,24 +153,34 @@ class SpawnManager(
 
     /**
      * Finalizes a successful spawn reset or first join and handles the kill logic.
+     * MODIFIED: Now executes kill first, then schedules setSpawn for 1 tick later.
      * MUST be run SYNCHRONOUSLY.
      */
     private fun finalizeReset(player: Player, finalLoc: Location, isFirstJoin: Boolean, killPlayer: Boolean) {
-        // 1. Set the new persistent spawn location and teleport the player
-        setSpawn(player, finalLoc)
-
-        // 2. Send appropriate message
+        // 1. Send appropriate message
         val messageKey = if (isFirstJoin) "welcome_new_player" else "reset_command"
         messages.send(player, messageKey)
 
-        debug.logDebug("SYNC: Completed spawn set for ${player.name}. New spawn at ${finalLoc.toBlockLocation()}")
+        debug.logDebug("SYNC: Preparing finalization for ${player.name}. Kill=${killPlayer}")
 
-        // 3. Execute Kill Logic if required
+        // 2. Execute Kill Logic if required
         if (killPlayer) {
+            // A. Execute Kill IMMEDIATELY (Items drop at player's current/old location)
             val currentHealth = player.health
             player.damage(currentHealth + 1000.0) // Kill instantly
             messages.send(player, "reset_sacrifice_death")
-            debug.logDebug("${player.name} has been killed after running the reset command.")
+            debug.logDebug("${player.name} has been killed.")
+
+            // B. Schedule setSpawn (which includes teleport) for the NEXT tick (1L)
+            // This sets the new persistent spawn and teleports the dead player to the new location
+            // when they click respawn (or if another plugin auto-respawns them).
+            setSpawnLater(player, finalLoc, 1L)
+            debug.logDebug("Scheduled setSpawn to occur 1 tick after the kill.")
+
+        } else {
+            // If not killing (first join), execute setSpawn immediately (which includes teleport)
+            setSpawn(player, finalLoc)
+            debug.logDebug("SYNC: Completed spawn set for ${player.name}. New spawn at ${finalLoc.toBlockLocation()}")
         }
     }
 

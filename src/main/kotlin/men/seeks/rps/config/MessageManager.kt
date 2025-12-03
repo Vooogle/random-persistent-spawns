@@ -6,7 +6,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 
-class MessageManager(private val plugin: RPSPlugin, private val config: ConfigManager) { // <-- ADDED ConfigManager to constructor
+class MessageManager(private val plugin: RPSPlugin, private val config: ConfigManager) {
     private val mm = MiniMessage.miniMessage()
 
     fun send(recipient: CommandSender, key: String, placeholders: Map<String, String> = emptyMap()) {
@@ -19,8 +19,8 @@ class MessageManager(private val plugin: RPSPlugin, private val config: ConfigMa
             var processedButton = buttonTemplate
 
             // 1a. Replace placeholders specific to the button command (e.g., <sharer> in the command string)
+            // We assume button command placeholders are always passed without brackets (e.g., "sharer").
             placeholders.forEach { (k, v) ->
-                // Note: The placeholders map contains the necessary value (e.g., sharer's name)
                 processedButton = processedButton.replace("<$k>", v)
             }
 
@@ -28,10 +28,20 @@ class MessageManager(private val plugin: RPSPlugin, private val config: ConfigMa
             msg = msg.replace("<accept_button>", processedButton)
         }
 
-        // 2. Handle all standard placeholders in the final message (e.g., <sharer>, <sharee>, <delay>)
-        // This must be done after injecting the button string.
+        // 2. Handle all standard placeholders in the final message (e.g., <sharer>, <sharee>, <delay>, <remaining>)
         placeholders.forEach { (k, v) ->
-            msg = msg.replace("<$k>", v)
+            /*
+             * Logic Check:
+             * If the key (k) starts with '<' and ends with '>', it's treated as a fully formed placeholder
+             * (used for complex values like <remaining> or <accept_button> parameters).
+             * Otherwise, it's assumed to be a placeholder name, and angle brackets are added.
+             */
+            val placeholderToReplace = if (k.startsWith('<') && k.endsWith('>')) {
+                k // Use the key directly, e.g., "<remaining>"
+            } else {
+                "<$k>" // Add brackets, e.g., "<sharer>"
+            }
+            msg = msg.replace(placeholderToReplace, v)
         }
 
         recipient.sendMessage(mm.deserialize(msg))

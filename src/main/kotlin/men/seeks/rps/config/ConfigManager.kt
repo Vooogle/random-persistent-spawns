@@ -31,6 +31,12 @@ class ConfigManager(private val plugin: RPSPlugin) {
     fun getShareRadius(): Int = plugin.config.getInt("share.distance_radius", 100)
     fun getShareMax(): Int = plugin.config.getInt("share.max_share_amount", 3)
 
+    /**
+     * Gets the minimum allowed time between /spawn accept commands as a String (e.g., "5m").
+     */
+    fun getAllowedTimeBetweenAcceptsString(): String =
+        plugin.config.getString("share.allowed_time_between_accepts", "5m")!!
+
     // --- KILL CONTROL ---
     /**
      * New config property to control the instant kill feature on spawn change.
@@ -53,4 +59,12 @@ class ConfigManager(private val plugin: RPSPlugin) {
      */
     fun getAcceptButtonTemplate(): String = plugin.config.getString("messages.accept_button")
         ?: "<click:run_command:'/spawn accept {sharer}'><hover:show_text:'<green>Click to accept'</hover><green>[Accept]</green></click>"
+
+    // --- SPAWN RESET ---
+    /**
+     * Gets the minimum allowed time between /spawn resets as a String (e.g., "1h").
+     */
+    fun getAllowedTimeBetweenResetsString(): String =
+        plugin.config.getString("spawn_reset.allowed_time_between", "1h")!!
+    // -------------------
 }
