@@ -7,6 +7,7 @@ import men.seeks.rps.config.MessageManager
 import men.seeks.rps.data.SpawnDatabase
 import men.seeks.rps.listeners.PlayerJoinListener
 import men.seeks.rps.listeners.PlayerRespawnListener
+import men.seeks.rps.listeners.PlayerSpawnLocationListener
 import men.seeks.rps.spawn.SpawnGenerator
 import men.seeks.rps.spawn.SpawnManager
 import men.seeks.rps.spawn.SpawnShareManager
@@ -38,6 +39,7 @@ class RPSPlugin : JavaPlugin() {
         spawnManager = SpawnManager(this, configManager, messageManager, debug, database, spawnGenerator)
         shareManager = SpawnShareManager(this, spawnManager, spawnGenerator, configManager, messageManager, debug, database)
 
+        server.pluginManager.registerEvents(PlayerSpawnLocationListener(database, debug), this)
         server.pluginManager.registerEvents(PlayerJoinListener(spawnManager, debug), this)
         server.pluginManager.registerEvents(PlayerRespawnListener(spawnManager, spawnGenerator, debug), this)
 

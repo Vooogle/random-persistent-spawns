@@ -25,7 +25,7 @@ class SpawnManager(
     }
 
     fun setRandomFirstSpawn(player: Player) {
-        resetSpawn(player, 0, isFirstJoin = true)
+        resetSpawn(player, 0, isFirstJoin = true, heldOnJoin = true)
     }
 
     fun setSpawn(player: Player, location: Location) {
@@ -37,12 +37,13 @@ class SpawnManager(
         debug.logDebug("Set spawn for ${player.name} at ${location.blockX},${location.blockY},${location.blockZ}")
     }
 
-    fun resetSpawn(player: Player, retries: Int = 0, isFirstJoin: Boolean = false) {
+    fun resetSpawn(player: Player, retries: Int = 0, isFirstJoin: Boolean = false, heldOnJoin: Boolean = false) {
         val maxRetries = 5
-        val killOnSuccess = !isFirstJoin && config.getKillOnSpawnChange()
+        val killOnSuccess = !isFirstJoin && !heldOnJoin && config.getKillOnSpawnChange()
 
         if (retries >= maxRetries) {
             debug.logDebug("Reset failed for ${player.name}: Maximum $maxRetries attempts reached.")
+            if (heldOnJoin) releaseHold(player)
             messages.send(player, "error_reset_failed_max_retries")
             return
         }
@@ -57,8 +58,12 @@ class SpawnManager(
                 if (location == null) {
                     debug.logDebug("Spawn generation returned null for ${player.name}, retrying...")
                     messages.send(player, "spawn_shift_retry")
-                    resetSpawn(player, retries + 1, isFirstJoin)
+                    resetSpawn(player, retries + 1, isFirstJoin, heldOnJoin)
                     return@Runnable
+                }
+
+                if (heldOnJoin) {
+                    releaseHold(player)
                 }
 
                 val messageKey = if (isFirstJoin) "welcome_new_player" else "reset_command"
@@ -88,7 +93,12 @@ class SpawnManager(
     }
 
     fun updateCompass(player: Player, location: Location) {
-        player.compassTarget = location
+        Bukkit.getScheduler().runTaskLater(plugin, Runnable {
+            if (!player.isOnline) return@Runnable
+            player.compassTarget = location
+            player.setRespawnLocation(location, true)
+            debug.logDebug("Compass + respawn location set for ${player.name} at ${location.blockX},${location.blockY},${location.blockZ}")
+        }, 2L)
     }
 
     fun rerollIfUnsafe(player: Player): Boolean {
@@ -113,6 +123,14 @@ class SpawnManager(
             debug.logDebug("Adjusted Y coordinate for ${player.name}'s spawn to ${safeSpawn.blockY}")
         }
         return false
+    }
+
+    private fun releaseHold(player: Player) {
+        player.isInvulnerable = false
+        player.removePotionEffect(PotionEffectType.BLINDNESS)
+        player.removePotionEffect(PotionEffectType.SLOWNESS)
+        player.removePotionEffect(PotionEffectType.JUMP_BOOST)
+        debug.logDebug("Released hold on ${player.name}")
     }
 
     private fun safeTeleport(player: Player, location: Location) {

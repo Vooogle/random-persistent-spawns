@@ -17,7 +17,7 @@ class PlayerRespawnListener(
     fun onRespawn(event: PlayerRespawnEvent) {
         val player = event.player
 
-        if (player.respawnLocation != null) {
+        if (event.isBedSpawn || event.isAnchorSpawn) {
             debug.logDebug("Vanilla respawn for ${player.name} (bed/anchor)")
             return
         }
