@@ -1,4 +1,3 @@
-// src/main/kotlin/men/seeks/rps/commands/RPSAdminCommand.kt
 package men.seeks.rps.commands
 
 import men.seeks.rps.RPSPlugin
@@ -19,22 +18,21 @@ class RPSAdminCommand(
     private val spawnManager: SpawnManager,
     private val messages: MessageManager,
     private val debug: DebugLogger,
-    private val config: ConfigManager // Needed for reload functionality
+    private val config: ConfigManager
 ) : CommandExecutor, TabCompleter {
 
-    // --- CommandExecutor Logic ---
     override fun onCommand(sender: CommandSender, command: Command, label: String, args: Array<String>): Boolean {
         if (args.isEmpty()) {
-            messages.send(sender, "admin_help") // Assume you'll add a help message
+            messages.send(sender, "admin_help")
             return true
         }
 
         when (args[0].lowercase()) {
             "reload" -> {
                 if (!sender.hasPermission("rps.admin.reload")) return true
-                plugin.onDisable() // Cleanly shut down managers
-                plugin.onEnable()  // Reinitialize all managers and config
-                messages.send(sender, "config_reloaded") // Assume you'll add a reload message
+                plugin.onDisable()
+                plugin.onEnable()
+                messages.send(sender, "config_reloaded")
                 debug.logBasic("RPS config and managers reloaded by ${sender.name}")
             }
             "spawn" -> {
@@ -47,8 +45,7 @@ class RPSAdminCommand(
                     messages.send(sender, "error_no_spawn", mapOf("player" to target.name)); return true
                 }
                 if (sender is Player) {
-                    val final = spawnManager.ensureSafeAboveHighest(loc)
-                    sender.teleportAsync(final)
+                    sender.teleportAsync(loc)
                     messages.send(sender, "admin_spawn", mapOf("player" to target.name))
                     debug.logDebug("Admin teleported ${sender.name} to ${target.name}'s spawn")
                 }
@@ -59,14 +56,7 @@ class RPSAdminCommand(
                 val target = Bukkit.getPlayerExact(args[2]) ?: run {
                     messages.send(sender, "error_invalid_player"); return true
                 }
-                // Ephemeral removal; persistence handled by backend if present
-                target.effectivePermissions
-                    .map { it.permission }
-                    .filter { it.startsWith("rps.spawn.location.") }
-                    .forEach {
-                        val attachment = target.addAttachment(plugin)
-                        attachment.unsetPermission(it)
-                    }
+                spawnManager.removeSpawn(target)
                 messages.send(sender, "admin_remove", mapOf("player" to target.name))
                 debug.logDebug("Admin removed spawn for ${target.name}")
             }
@@ -86,7 +76,6 @@ class RPSAdminCommand(
         return true
     }
 
-    // --- TabCompleter Logic ---
     override fun onTabComplete(sender: CommandSender, command: Command, label: String, args: Array<String>): List<String>? {
         val completions = mutableListOf<String>()
 

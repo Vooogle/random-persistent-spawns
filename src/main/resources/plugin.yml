@@ -1,31 +1,28 @@
-# src/main/resources/plugin.yml
 name: RPS
 main: men.seeks.rps.RPSPlugin
-version: 1.0.0
+version: 2.0.0
 api-version: '1.21'
-description: Random Persistent Spawns - per-player spawn points managed via permissions
+description: Random Persistent Spawns - per-player spawn points stored in SQLite
 authors: [ "phil" ]
 commands:
   spawn:
     description: Player spawn commands
     usage: /spawn [reset|share <name>|accept <name>]
-    permission: rps.spawn.command.teleport # Default command check
+    permission: rps.spawn.command.teleport
   rps:
     description: Admin commands for RPS
     usage: /rps [reload|spawn <name>|remove spawn <name>|set spawn <name>]
     permission: rps.admin
 permissions:
-  # Player Commands
-  rps.spawn.command.teleport: # /spawn
+  rps.spawn.command.teleport:
     default: true
-  rps.spawn.command.reset:    # /spawn reset
+  rps.spawn.command.reset:
     default: true
-  rps.spawn.command.share:    # /spawn share <player>
+  rps.spawn.command.share:
     default: true
-  rps.spawn.command.accept:   # /spawn accept <player>
+  rps.spawn.command.accept:
     default: true
 
-  # Admin Commands
   rps.admin:
     description: Gives access to all admin commands
     default: op

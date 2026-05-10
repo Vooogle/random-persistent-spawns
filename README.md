@@ -5,8 +5,8 @@ Players are able to share their spawns by doing: /spawn share <name>
 
 also if they dont like it they can do: /spawn reset
 
-The plugin requires a permissions plugin
-Luckperms is supported out of the box.
+Spawn data is stored in a local SQLite database (no permissions plugin required).
+Compasses automatically point to your persistent spawn.
 
 Commands and perms
 Player Commands (/spawn) Usage: /spawn
@@ -41,5 +41,4 @@ Usage: /rps set spawn <player>
 
 Description: Sets the specified player's persistent spawn point to the administrator's current location.
 
-btw this is fully ai slop i made in like 2 days.
 https://modrinth.com/plugin/random-persistent-spawns

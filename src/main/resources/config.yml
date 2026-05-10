@@ -1,8 +1,5 @@
-config-ver: 0
+config-ver: 1
 debug: true
-permissions:
-  add_perm_command: "lp user {PLAYER} permission set {PERMISSION} true"
-  remove_perm_command: "lp user {PLAYER} permission unset {PERMISSION}"
 
 spawn_area:
   type: radius          # options: world (worldborder), radius
@@ -33,7 +30,7 @@ share:
   enabled: true          # allow spawn sharing
   distance_radius: 100   # radius around shared spawn for friends
   max_share_amount: 3    # maximum number of times a player can share
-  allowed_time_between: 1h   # minimum time between /spawn accept
+  allowed_time_between_accepts: 5m   # minimum time between /spawn accept
 
 spawn_reset:
   allowed_time_between: 1h   # minimum time between /spawn resets
@@ -51,6 +48,7 @@ messages:
   share_accepted: "<yellow><sharee></yellow> has accepted your spawn share."
   share_accept: "You are now sharing spawn with <yellow><sharer></yellow>"
   reset_command: "<yellow>Your spawn has been reset.</yellow>"
+  welcome_new_player: "<green>Welcome! A spawn has been found for you.</green>"
   teleport_start: "Teleporting to your spawn in <yellow><delay></yellow> seconds..."
   teleport_complete: "You have arrived at <yellow>your spawn</yellow>!"
   admin_spawn: "Teleported to <player>'s spawn."
@@ -61,8 +59,13 @@ messages:
   error_share_disabled: "<red>Sharing is disabled.</red>"
   error_share_limit: "<red>You have reached your share limit.</red>"
   error_invalid_player: "<red>Player not found.</red>"
+  error_self_share: "<red>You cannot share your spawn with yourself.</red>"
   error_not_safe: "<red>Spawn was unsafe; it has been rerolled.</red>"
   spawn_look: "Looking for a <green>safe spawn</green> location..."
+  spawn_shift_retry: "<yellow>Retrying spawn search...</yellow>"
   error_reset_cooldown: "<red>You must wait <yellow><remaining></yellow> before resetting your spawn."
   error_accept_cooldown: "<red>You must wait <yellow><remaining></yellow> before accepting another spawn share."
+  error_reset_failed_max_retries: "<red>Failed to find a safe spawn after multiple attempts. Please try again later.</red>"
+  reset_sacrifice_death: "<red>You have been sacrificed for your new spawn.</red>"
+  share_accept_death: "<red>You have been sacrificed to join your friend's spawn.</red>"
   config_reloaded: "<yellow>RPS has been reloaded</yellow>"
