@@ -1,68 +1,47 @@
-config-ver: 0
-debug: true
-permissions:
-  add_perm_command: "lp user {PLAYER} permission set {PERMISSION} true"
-  remove_perm_command: "lp user {PLAYER} permission unset {PERMISSION}"
-
-spawn_area:
-  type: radius          # options: world (worldborder), radius
-  amount: 5000           # radius size (ignored if type=world)
-  min_y: 64              # minimum Y level allowed
-  max_y: 80            # maximum Y level allowed
-
-biomes:
-  whitelist: []          # list of allowed biomes (empty = all allowed)
-  blacklist:
-    # --- Standard Ocean Biomes ---
-    - "minecraft:ocean"
-    - "minecraft:deep_ocean"
-
-    # --- Cold and Frozen Ocean Biomes ---
-    - "minecraft:cold_ocean"
-    - "minecraft:deep_cold_ocean"
-    - "minecraft:frozen_ocean"
-    - "minecraft:deep_frozen_ocean"
-
-    # --- Warm Ocean Biomes ---
-    - "minecraft:lukewarm_ocean"
-    - "minecraft:deep_lukewarm_ocean"
-    - "minecraft:warm_ocean"
-    - "minecraft:deep_warm_ocean"
-
-share:
-  enabled: true          # allow spawn sharing
-  distance_radius: 100   # radius around shared spawn for friends
-  max_share_amount: 3    # maximum number of times a player can share
-  allowed_time_between: 1h   # minimum time between /spawn accept
-
-spawn_reset:
-  allowed_time_between: 1h   # minimum time between /spawn resets
-
-kill_on_spawn_change: true
-
-teleport:
-  enabled: false         # /spawn teleport command
-  delay: 5        # seconds before teleport executes
-
-messages:
-  share_invited: "You have invited <yellow><sharee></yellow> to share your spawn."
-  share_invite: "<yellow><sharer></yellow> has invited you to share their spawn. <accept_button>"
-  accept_button: "<click:run_command:/spawn accept <sharer>><hover:show_text:'<green>Click to accept</green>'><green>[Accept]</green></click>"
-  share_accepted: "<yellow><sharee></yellow> has accepted your spawn share."
-  share_accept: "You are now sharing spawn with <yellow><sharer></yellow>"
-  reset_command: "<yellow>Your spawn has been reset.</yellow>"
-  teleport_start: "Teleporting to your spawn in <yellow><delay></yellow> seconds..."
-  teleport_complete: "You have arrived at <yellow>your spawn</yellow>!"
-  admin_spawn: "Teleported to <player>'s spawn."
-  admin_remove: "Removed <player>'s spawn."
-  admin_set: "Set <player>'s spawn to your location."
-  error_no_spawn: "<red>No spawn is set for <player>.</red>"
-  error_no_bed: "<red>No bed found, using your persistent spawn.</red>"
-  error_share_disabled: "<red>Sharing is disabled.</red>"
-  error_share_limit: "<red>You have reached your share limit.</red>"
-  error_invalid_player: "<red>Player not found.</red>"
-  error_not_safe: "<red>Spawn was unsafe; it has been rerolled.</red>"
-  spawn_look: "Looking for a <green>safe spawn</green> location..."
-  error_reset_cooldown: "<red>You must wait <yellow><remaining></yellow> before resetting your spawn."
-  error_accept_cooldown: "<red>You must wait <yellow><remaining></yellow> before accepting another spawn share."
-  config_reloaded: "<yellow>RPS has been reloaded</yellow>"
+## DONT CHANGE
+config-version: 0.3 # Config Versioning to update config.
+plugin-modrinth: ## Modrinth plugin ID for update checking
+## DONT CHANGE
+send-update-request: true # Set to true to send update requests to Modrinth for update checking.
+debug: true # Debug mode for the plugin. Set to true to enable debug messages.
+## Plugin Specific:
+spawn:
+  world: "" # World to search for spawns in. Empty = the server's default overworld.
+  radius: # spawn in a radius around 0, 0
+    enabled: true
+    value: 480
+  worldborder: # Spawn anywhere within the worldborder (overrides radius when enabled)
+    enabled: false
+    padding: 192 # Blocks to stay away from the border wall (12 chunks).
+  ignore-leaves: true # Land on the ground under trees instead of on the canopy (vanilla's MOTION_BLOCKING_NO_LEAVES heightmap).
+  revalidate: # Repair a spawn that stopped being safe (built over, flooded, blown up) instead of rerolling it.
+    enabled: true
+    radius: 16 # If the spawn's own column can't be fixed, search this far around it. Keeps the player in their area.
+    max-rise: 8 # Blocks to climb out of an obstruction before giving up on the column (vanilla fixupSpawnHeight).
+  samples: 1024 # How many random locations it cycles through to find a spawn location. Higher values will take longer to find a spawn location but has more variability.
+  teleport-on-reroll: true # After a reroll, teleport the player to their new spawn.
+compass: true # changes if compass points to personal spawn location.
+invites:
+  enabled: true # Enable or disable the invite system.
+  cooldown: 60s # Cooldown for sending invites.
+  max-invites: 5 # Maximum number of invites a player can send at once.
+  max-invites-refresh: 30d # How long it takes for a player's max invites to refresh.
+  invite-radius: 32 # radius around inviters spawn location that the invitee can get their spawn in.
+respawn:
+  enabled: true # Respawn at your personal spawn when you die.
+  respect-bed: true # Beds and respawn anchors take priority over the personal spawn.
+reroll:
+  enabled: true # Enable or disable the reroll system.
+  cooldown: 4h # Cooldown for rerolling spawn location.
+  kill: true # Kill the player on reroll (fresh start): items/XP drop at the old spot per vanilla rules, respawn screen is skipped, and they respawn at the new spawn.
+spawn-teleport: # /spawn (no args) teleports you to your own spawn.
+  enabled: false # Disabled by default.
+  warmup: 5s # How long you must stand still/unharmed before the teleport fires.
+  cancel-on-damage: true # Taking damage during warmup cancels the teleport.
+  cancel-on-move: false # Moving during warmup cancels the teleport.
+  sound: "minecraft:block.portal.travel" # Sound played during warmup (namespaced key).
+  particle: "PORTAL" # Particle shown around the player during warmup (Bukkit Particle name).
+  particle-count: 40 # Particles spawned per tick during warmup.
+db:
+  sqlite:
+    enabled: true

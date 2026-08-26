@@ -1,0 +1,63 @@
+plugin-display-name: "Rps"
+## Rps:
+reload: "<prefix><bold> <plugin></bold> has been reloaded."
+version: "<prefix><bold> <plugin>'s</bold> version is <#81c784><version></#81c784>."
+update: "<prefix><bold> <plugin></bold> has an update available. <click:open_url:'<url>'><#81c784><underlined>Click here to download.</underlined></#81c784></click>"
+# Custom player-head tags, usable in any message below as <icon_name>.
+# `texture` is the base64 `textures` profile property from a /give player_head profile.
+# `id` is optional and may be any UUID. `hat` defaults to true.
+icons:
+  rps:
+    id: 8003fe69-3e10-5286-8195-0753bb3e32ef
+    texture: "e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMThmNzdmNmMzNjA4OGZmNThlMjkzZDNmYmU5MzA2ZTExNmVlNWRkMjdkMDM5YzJjMDIyNTJhY2EwOTdlMmE1ZiJ9fX0="
+    hat: true
+prefix: "<icon_rps> <dark_gray>•</dark_gray>"
+no-permission: "<prefix> <red>You don't have permission to do that."
+unknown-command: "<prefix> <red>Unknown subcommand."
+command-error: "<prefix> <red>The command failed. Check the server log for details."
+command-help-header: "<prefix> <#81c784>Commands:"
+command-help-line: "<#81c784>/rps <command></#81c784> <dark_gray>- <gray><description>"
+players-only: "<prefix> <red>Players only."
+player-not-found: "<prefix> <red>Player not found."
+player-command: "<prefix> <player> Has been Found! <head:<player>:true>"
+## PlaceholderAPI:
+papi:
+  identifier: rps # Identifier for the PlaceholderAPI expansion. so if you want the version its #<identifier>_version
+  version: "<plugin_version>" # Version for the PlaceholderAPI expansion.
+  plugin: "<plugin_name>" # %rps-plugin% Placeholder for PlaceholderAPI
+## Spawn finding:
+spawn-searching: "<prefix> <gray>Finding you a safe spawn..."
+spawn-none: "<prefix> <red>Could not find a safe spawn. Try again."
+spawn-shifted: "<prefix> <gray>Your spawn was unsafe, so it moved to solid ground nearby."
+spawn-no-personal: "<prefix> <red>You don't have a spawn yet."
+## Reroll:
+reroll-command: "<prefix> <gray>You have rerolled your spawn."
+reroll-disabled: "<prefix> <red>Rerolling is disabled."
+reroll-cooldown: "<prefix> <gray>Please wait <#81c784><cooldown></#81c784> before rerolling again."
+## Invites:
+invite-command: "<prefix> <head:<player>:true> <#81c784><player></#81c784> <gray>has been invited."
+invite-disabled: "<prefix> <red>Invites are disabled."
+invite-self: "<prefix> <red>You can't invite yourself."
+invite-already: "<prefix> <red>You already have a pending invite to that player."
+invite-cooldown: "<prefix> <gray>Please wait <#81c784><cooldown></#81c784> before sending another invite."
+invite-max: "<prefix> <gray>You have reached your maximum number of invites."
+invite-max-refresh: "<prefix> <gray>You have reached your maximum number of invites. You can send more in <#81c784><time></#81c784>."
+invite-recieve: "<prefix> <head:<player>:true> <#81c784><player></#81c784> <gray>has invited you to their spawn. <click:run_command:'/spawn accept <player>'><#81c784><underlined>[Accept]</underlined></#81c784></click>"
+invite-none: "<prefix> <red>You have no pending invite from that player."
+invite-accepted: "<prefix> <gray>You have accepted <head:<player>:true> <#81c784><player></#81c784><gray>'s spawn invite."
+invite-accepted-recieve: "<prefix> <head:<player>:true> <#81c784><player></#81c784> <gray>has accepted your invite."
+## Self teleport (/spawn):
+teleport-disabled: "<prefix> <red>Teleporting to spawn is disabled."
+teleport-warmup: "<prefix> <gray>Teleporting to your spawn in <#81c784><time></#81c784>..."
+teleport-cancelled: "<prefix> <red>Teleport cancelled."
+teleport-complete: "<prefix> <gray>Teleported to your spawn."
+teleport-already: "<prefix> <red>You are already teleporting."
+## Admin (/rps):
+admin-tp: "<prefix> <gray>Teleported to <#81c784><player></#81c784><gray>'s spawn."
+admin-reroll: "<prefix> <gray>Rerolled <#81c784><player></#81c784><gray>'s spawn."
+admin-set: "<prefix> <gray>Set <#81c784><player></#81c784><gray>'s spawn to <#81c784><x>, <y>, <z></#81c784>."
+admin-invite-reset: "<prefix> <gray>Reset <#81c784><player></#81c784><gray>'s invite restrictions."
+admin-invite-max-reset: "<prefix> <gray>Refreshed the invite cap for everyone."
+admin-invite-force: "<prefix> <gray>Forced an invite from <#81c784><sender></#81c784> <gray>to <#81c784><receiver></#81c784>."
+admin-invite-set: "<prefix> <gray>Set <#81c784><receiver></#81c784> <gray>to share <#81c784><sender></#81c784><gray>'s spawn."
+admin-usage: "<prefix> <red>Usage: <#81c784><usage>"

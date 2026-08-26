@@ -1,49 +1,42 @@
-# src/main/resources/plugin.yml
-name: RPS
-main: men.seeks.rps.RPSPlugin
-version: 1.0.0
-api-version: '1.21'
-description: Random Persistent Spawns - per-player spawn points managed via permissions
-authors: [ "phil" ]
+name: Rps
+version: ${project.version}
+main: rps.Main
+api-version: '26.2'
+folia-supported: true
+softdepend: [PlaceholderAPI]
 commands:
-  spawn:
-    description: Player spawn commands
-    usage: /spawn [reset|share <name>|accept <name>]
-    permission: rps.spawn.command.teleport # Default command check
   rps:
-    description: Admin commands for RPS
-    usage: /rps [reload|spawn <name>|remove spawn <name>|set spawn <name>]
-    permission: rps.admin
+    description: Rps admin root command
+    usage: /rps
+  spawn:
+    description: Personal random spawn command
+    usage: /spawn [reroll|invite|accept]
 permissions:
-  # Player Commands
-  rps.spawn.command.teleport: # /spawn
+  rps.reload:
+    description: Reload the plugin config
+    default: op
+  rps.version:
+    description: View the plugin version
     default: true
-  rps.spawn.command.reset:    # /spawn reset
-    default: true
-  rps.spawn.command.share:    # /spawn share <player>
-    default: true
-  rps.spawn.command.accept:   # /spawn accept <player>
-    default: true
-
-  # Admin Commands
+  rps.update:
+    description: Receive update-available notifications on join
+    default: op
+  rps.test:
+    description: Use the test subcommands
+    default: op
   rps.admin:
-    description: Gives access to all admin commands
+    description: Use every /rps admin subcommand
     default: op
-    children:
-      rps.admin.reload: true
-      rps.admin.spawn: true
-      rps.admin.remove: true
-      rps.admin.set: true
-
-  rps.admin.reload:
-    description: Allows reloading the plugin configuration
-    default: op
-  rps.admin.spawn:
-    description: Allows teleporting to a player's spawn
-    default: op
-  rps.admin.remove:
-    description: Allows removing a player's spawn
-    default: op
-  rps.admin.set:
-    description: Allows setting a player's spawn
-    default: op
+  # personal /spawn nodes
+  spawn.use:
+    description: Teleport to your own spawn with /spawn
+    default: true
+  spawn.reroll:
+    description: Reroll your own spawn
+    default: true
+  spawn.invite:
+    description: Invite another player to your spawn
+    default: true
+  spawn.accept:
+    description: Accept a spawn invite
+    default: true
