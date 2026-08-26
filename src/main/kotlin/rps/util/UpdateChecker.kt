@@ -3,6 +3,7 @@ package rps.util
 import rps.Main
 import rps.util.minimessage.MiniMessage
 import com.google.gson.JsonParser
+import net.kyori.adventure.text.event.ClickEvent
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -59,8 +60,9 @@ class UpdateChecker(private val plugin: Main) : Listener {
             if (versions.isEmpty) return
 
             val latest = versions[0].asJsonObject.get("version_number").asString
-            if (latest == plugin.pluginMeta.version) {
-                Debug.log("up to date ($latest)")
+            val running = plugin.pluginMeta.version
+            if (!isNewer(latest, running)) {
+                Debug.log("up to date: latest=$latest running=$running")
                 return
             }
 
@@ -74,11 +76,40 @@ class UpdateChecker(private val plugin: Main) : Listener {
         }
     }
 
+    /**
+     * True when the published version is actually ahead of what is running. Compares
+     * the numeric parts in order, so 2.0.0 beats 1.9.9 and a dev build ahead of the
+     * release does not nag. Anything after the numbers, like a beta suffix, is
+     * ignored, and unreadable versions fall back to a plain text difference.
+     */
+    private fun isNewer(remote: String, current: String): Boolean {
+        val remoteParts = numbers(remote)
+        val currentParts = numbers(current)
+        if (remoteParts.isEmpty() || currentParts.isEmpty()) return remote != current
+        for (i in 0 until maxOf(remoteParts.size, currentParts.size)) {
+            val r = remoteParts.getOrElse(i) { 0 }
+            val c = currentParts.getOrElse(i) { 0 }
+            if (r != c) return r > c
+        }
+        return false
+    }
+
+    private fun numbers(version: String): List<Int> =
+        Regex("\\d+").findAll(version.substringBefore('-')).map { it.value.toInt() }.toList()
+
     @EventHandler
     fun onJoin(event: PlayerJoinEvent) {
         val url = downloadUrl ?: return
         val player = event.player
         if (!player.hasPermission("rps.update")) return
-        MiniMessage.message(player, "update", Placeholder.unparsed("url", url))
+        // The url carries a colon and slashes, which break a click tag argument, so
+        // the click event rides in on a styling tag instead. <url> stays available for
+        // anyone who would rather print the address as plain text.
+        MiniMessage.message(
+            player,
+            "update",
+            Placeholder.styling("link", ClickEvent.openUrl(url)),
+            Placeholder.unparsed("url", url),
+        )
     }
 }

@@ -2,7 +2,7 @@ plugin-display-name: "Rps"
 ## Rps:
 reload: "<prefix><bold> <plugin></bold> has been reloaded."
 version: "<prefix><bold> <plugin>'s</bold> version is <#81c784><version></#81c784>."
-update: "<prefix><bold> <plugin></bold> has an update available. <click:open_url:'<url>'><#81c784><underlined>Click here to download.</underlined></#81c784></click>"
+update: "<prefix><bold> <plugin></bold> has an update available. <link><#81c784><underlined>Click here to download.</underlined></#81c784></link>"
 # Custom player-head tags, usable in any message below as <icon_name>.
 # `texture` is the base64 `textures` profile property from a /give player_head profile.
 # `id` is optional and may be any UUID. `hat` defaults to true.

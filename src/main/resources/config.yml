@@ -1,6 +1,6 @@
 ## DONT CHANGE
 config-version: 0.3 # Config Versioning to update config.
-plugin-modrinth: ## Modrinth plugin ID for update checking
+plugin-modrinth: random-persistent-spawns ## Modrinth plugin ID for update checking
 ## DONT CHANGE
 send-update-request: true # Set to true to send update requests to Modrinth for update checking.
 debug: true # Debug mode for the plugin. Set to true to enable debug messages.
