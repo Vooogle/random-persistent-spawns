@@ -27,6 +27,7 @@ invites:
   max-invites: 5 # Maximum number of invites a player can send at once.
   max-invites-refresh: 30d # How long it takes for a player's max invites to refresh.
   invite-radius: 32 # radius around inviters spawn location that the invitee can get their spawn in.
+  kill: true # Kill the invitee when they accept (fresh start): items/XP drop where they were per vanilla rules, the respawn screen is skipped, and they respawn at their new spawn next to the inviter.
 respawn:
   enabled: true # Respawn at your personal spawn when you die.
   respect-bed: true # Beds and respawn anchors take priority over the personal spawn.

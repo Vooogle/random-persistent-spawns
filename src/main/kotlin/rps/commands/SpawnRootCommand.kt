@@ -58,7 +58,7 @@ class SpawnRootCommand(private val plugin: Main) : CommandExecutor, TabCompleter
             if (loc == null) { MiniMessage.message(player, "spawn-none"); return@thenAccept }
             service.save(player.uniqueId, loc)
             service.store.markReroll(player.uniqueId)
-            val killed = rps.util.RerollKill.apply(plugin, player)
+            val killed = rps.util.SpawnKill.apply(plugin, player, "reroll.kill")
             if (!killed) {
                 if (plugin.config.getBoolean("spawn.teleport-on-reroll", true)) {
                     player.teleportAsync(loc).thenRun { service.applyCompass(player) }
@@ -116,7 +116,8 @@ class SpawnRootCommand(private val plugin: Main) : CommandExecutor, TabCompleter
             if (loc == null) { MiniMessage.message(player, "spawn-none"); return@thenAccept }
             service.save(player.uniqueId, loc)
             invites.remove(senderUuid, player.uniqueId)
-            player.teleportAsync(loc).thenRun { service.applyCompass(player) }
+            val killed = rps.util.SpawnKill.apply(plugin, player, "invites.kill")
+            if (!killed) player.teleportAsync(loc).thenRun { service.applyCompass(player) }
             MiniMessage.message(player, "invite-accepted", Placeholder.parsed("player", senderName))
             plugin.server.getPlayer(senderUuid)?.let {
                 MiniMessage.message(it, "invite-accepted-recieve", Placeholder.parsed("player", player.name))

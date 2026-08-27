@@ -26,7 +26,7 @@ class AdminRerollCommand(private val plugin: Main) : SubCommand {
             service.save(uuid, loc)
             service.store.clearRerollCooldown(uuid)
             plugin.server.getPlayer(uuid)?.let { online ->
-                val killed = rps.util.RerollKill.apply(plugin, online)
+                val killed = rps.util.SpawnKill.apply(plugin, online, "reroll.kill")
                 if (!killed) online.teleportAsync(loc).thenRun { service.applyCompass(online) }
             }
             MiniMessage.message(sender, "admin-reroll", Placeholder.parsed("player", target))
